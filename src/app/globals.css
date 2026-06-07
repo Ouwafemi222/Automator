@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-ink antialiased font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-accent-gold/25 text-ink;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-gold-dark via-accent-gold to-accent-copper bg-clip-text text-transparent;
+  }
+
+  .card-glow {
+    @apply shadow-card;
+  }
+
+  .card-glow-hover:hover {
+    @apply shadow-card-hover;
+  }
+}
+
+input[type="range"].roi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #b8956a var(--fill, 50%),
+    #ddd0c4 var(--fill, 50%)
+  );
+  outline: none;
+}
+
+input[type="range"].roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #b8956a;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(184, 149, 106, 0.45);
+  border: 2px solid #f2e9e1;
+}
+
+input[type="range"].roi-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #b8956a;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(184, 149, 106, 0.45);
+  border: 2px solid #f2e9e1;
+}
